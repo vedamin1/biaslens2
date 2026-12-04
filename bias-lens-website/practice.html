@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Spotting Bias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Caveat:wght@500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M7 11h4" stroke="#2d62a8" stroke-width="2.8"/><path d="M11 11h4" stroke="#b8433a" stroke-width="2.8"/><path d="M16.5 16.5l6 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>Bias Lens</a>
+<ul class="nav"><li><a href="index.html">Home</a></li><li><a href="why.html">Why it matters</a></li><li><a href="how.html">How it works</a></li><li><a href="practice.html" aria-current="page">Practice</a></li><li><a href="install.html">Get it</a></li></ul>
+</div></header>
+<main>
+<style>
+.passage{font:19px/1.9 var(--text);margin:8px 0 0}
+.w{cursor:pointer;padding:1px 0}
+.w:hover{background:var(--soft)}
+.w.pick{background:var(--hl)}
+.w.hit{background:var(--hl);box-shadow:inset 0 -3px 0 var(--ok)}
+.w.miss{box-shadow:inset 0 -3px 0 var(--pen)}
+.w.wrong{text-decoration:line-through;text-decoration-color:var(--muted);color:var(--muted)}
+#result{font-family:var(--head);font-size:16px}
+#result ul{list-style:none;padding:0}
+#result li{padding:10px 0;border-top:1px solid var(--line);margin:0}
+.score{font:800 40px var(--head);margin:4px 0}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--pen);font-weight:700}
+.tag{display:block;font-size:13.5px;color:var(--muted)}
+.q{margin:22px 0;padding-top:16px;border-top:1px solid var(--line)}
+.q .opts{display:grid;gap:8px;margin-top:8px}
+.opt{text-align:left;min-height:48px;padding:10px 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px var(--text);cursor:pointer}
+.opt:hover{border-color:var(--ink2)}
+.opt.right{border-color:var(--ok)}
+.opt.wrong{border-color:var(--pen)}
+.qfb{font:15.5px var(--head);color:var(--ink2);margin:8px 0 0;min-height:1.4em}
+</style>
+<div class="col">
+  <p class="kicker">Practice</p>
+  <h1>Mark the slant yourself</h1>
+  <p class="lede">Click every word or phrase you think tilts the story, then press “Check my marks.” You'll see what you caught, what you missed, and why each one counts.</p>
+  <p class="note">try not to mark everything, that's part of it</p>
+
+  <div class="box">
+    <div class="row" role="group" aria-label="Pick a passage">
+      <button type="button" class="btn" data-p="0" aria-pressed="true">Passage 1</button>
+      <button type="button" class="btn" data-p="1" aria-pressed="false">Passage 2</button>
+      <button type="button" class="btn" data-p="2" aria-pressed="false">Passage 3</button>
+    </div>
+    <h3 id="p-h" style="font-size:22px;margin-top:22px"></h3>
+    <p class="passage" id="p-text"></p>
+    <div class="row" style="margin-top:16px">
+      <button class="btn main" type="button" id="check">Check my marks</button>
+      <button class="btn" type="button" id="reset">Start over</button>
+    </div>
+    <div id="result" aria-live="polite" style="margin-top:18px"></div>
+  </div>
+  <p class="small">I wrote these three passages for practice. One leans left, one leans right, and one is mostly fair.</p>
+
+  <h2>Which headline is more neutral?</h2>
+  <p>Each pair is about the same event. Pick the one that reports it without taking a side.</p>
+  <div id="quiz"></div>
+  <p class="sans" id="qtotal" style="font-weight:700"></p>
+
+  <h2>Six habits that work on any article</h2>
+  <p>You don't need a tool for any of these. I based them on AllSides' guide to the types of media bias.</p>
+  <h3>Watch the word choice</h3>
+  <p>Each side has its own words for the same thing, like “tax relief” or “tax cuts for the wealthy.” Notice which ones the reporter uses when nobody is being quoted.</p>
+  <h3>Look for opinion written as fact</h3>
+  <p>“Clearly,” “disastrous” and “common-sense” are judgments. In a news story, they should come from someone named, not from the reporter.</p>
+  <h3>Count who gets to talk</h3>
+  <p>Who is quoted, how much space they get, and who gets the last word all shape what you remember. Four supporters and one paraphrased critic isn't balance.</p>
+  <h3>Check the verbs around quotes</h3>
+  <p>“Said” is neutral. “Admitted,” “claimed” and “slammed” tell you how to feel about the person.</p>
+  <h3>Ask who the source is</h3>
+  <p>“Officials say” and “experts agree” with no names are hard to check. Notice how much of the story rests on them.</p>
+  <h3>Notice what's missing</h3>
+  <p>Ask what a fair story would include: the other side's best argument, the cost, or how things got here.</p>
+
+  <p class="next">Next: <a href="install.html">Get Bias Lens</a></p>
+</div>
+
+<script>
+{
+  const P = [
+    { h: "City raises minimum wage to $18", lean: "Lean Left", parts: [
+      "After years of", ["corporate greed", "Partisan term", "A left-coded phrase in the reporter's own voice. Neutral: “employers.”"], "holding wages down, city council members",
+      ["bravely", "Judging word", "Praises the vote instead of describing it."], "voted Monday to raise the minimum wage to $18.",
+      ["Struggling workers", "Emotional label", "Picks a sympathetic label for one side. Neutral: “Some workers.”"], "cheered the decision. Business groups",
+      ["claimed", "Loaded quote verb", "Hints the speaker is wrong. Neutral: “said.”"], "the change would cost jobs, but",
+      ["experts agree", "No source named", "Which experts? Economists actually disagree on this."], "it will lift thousands out of poverty."] },
+    { h: "State board approves new health lessons", lean: "Lean Right", parts: [
+      ["Radical activists", "Partisan term", "A right-coded label in the reporter's voice. Neutral: “Advocates.”"], "are once again",
+      ["pushing their agenda", "Spin", "Frames supporters as forcing something on others."], "on schoolchildren, as the state board on Thursday approved new health lessons.",
+      ["Concerned parents", "Emotional label", "Treats one group's view as all parents' view."], "packed the meeting. A board member",
+      ["admitted", "Loaded quote verb", "Makes a normal fact sound like a confession. Neutral: “said.”"], "the lessons had been rewritten, in",
+      ["a clear attack on parental rights", "Opinion as fact", "A judgment from the reporter with no one named behind it."], "."] },
+    { h: "Senate confirms new budget director", lean: "mostly Center", parts: [
+      "The Senate voted 52 to 48 on Wednesday to confirm the new budget director. Supporters said her experience managing state finances made her a strong pick. Opponents said she had not explained past spending cuts. The vote comes after a",
+      ["disastrous", "Judging word", "The reporter's own verdict on the year, with nothing to back it up."], "year for the agency,",
+      ["sources said", "No source named", "Who said so? Unnamed sources are hard to check."], "."] },
+  ];
+  let cur = 0;
+  const text = document.getElementById("p-text");
+  const result = document.getElementById("result");
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const render = () => {
+    const p = P[cur];
+    document.getElementById("p-h").textContent = p.h;
+    let html = "", k = 0;
+    p.parts.forEach((part, i) => {
+      if (Array.isArray(part)) html += `<span class="w" role="button" tabindex="0" data-a="${i}">${esc(part[0])}</span> `;
+      else part.split(/\s+/).forEach((word) => {
+        if (word === ".") { html = html.replace(/ $/, "") + ". "; return; }
+        html += `<span class="w" role="button" tabindex="0" data-n="${k++}">${esc(word)}</span> `;
+      });
+    });
+    text.innerHTML = html;
+    delete text.dataset.done;
+    document.querySelectorAll("[data-p]").forEach((b, j) => b.setAttribute("aria-pressed", j === cur ? "true" : "false"));
+    result.innerHTML = `<p class="small" style="margin:0">There are ${p.parts.filter(Array.isArray).length} things to find in this one. Click a word again to unmark it.</p>`;
+  };
+  const toggle = (el) => { if (!text.dataset.done) el.classList.toggle("pick"); };
+  text.addEventListener("click", (e) => { const w = e.target.closest(".w"); if (w) toggle(w); });
+  text.addEventListener("keydown", (e) => { const w = e.target.closest(".w"); if (w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(w); } });
+  document.getElementById("check").addEventListener("click", () => {
+    const p = P[cur];
+    text.dataset.done = "1";
+    const answers = [...text.querySelectorAll("[data-a]")];
+    let hits = 0;
+    const items = answers.map((el) => {
+      const a = p.parts[+el.dataset.a];
+      const got = el.classList.contains("pick");
+      if (got) hits++;
+      el.classList.remove("pick");
+      el.classList.add(got ? "hit" : "miss");
+      return `<li><b>“${esc(a[0])}”</b> <span class="${got ? "ok" : "no"}">${got ? "found" : "missed"}</span><span class="tag">${a[1]}</span>${esc(a[2])}</li>`;
+    });
+    const extra = [...text.querySelectorAll("[data-n].pick")];
+    extra.forEach((el) => { el.classList.remove("pick"); el.classList.add("wrong"); });
+    result.innerHTML = `<p class="score">${hits} of ${answers.length}</p><p>This passage reads <b>${p.lean}</b>.${extra.length ? ` You also marked ${extra.length} word${extra.length === 1 ? "" : "s"} that ${extra.length === 1 ? "is" : "are"} plain reporting (crossed out).` : " No extra marks."}</p><ul>${items.join("")}</ul>`;
+  });
+  document.getElementById("reset").addEventListener("click", render);
+  document.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => { cur = +b.dataset.p; render(); }));
+  render();
+
+  const Q = [
+    ["Governor slashes school funding", "Governor cuts school budget by 4%", 1, "“Slashes” is dramatic. The number lets you judge the size yourself."],
+    ["Senator blasts new tax plan", "Senator criticizes new tax plan", 1, "“Blasts” turns criticism into a fight. “Criticizes” just says what happened."],
+    ["Protesters gather outside Capitol over gun law", "Mob swarms Capitol over gun law", 0, "“Mob” and “swarms” judge the crowd before you know anything about it."],
+    ["Officials say crime fell 6% last year", "Crime finally falls after years of failed policies", 0, "“Finally” and “failed policies” are the writer's opinion. The first one names a source and a number."],
+  ];
+  let score = 0, answered = 0;
+  const quiz = document.getElementById("quiz");
+  quiz.innerHTML = Q.map((q, i) => `<div class="q"><p class="small" style="margin:0">Pair ${i + 1}</p><div class="opts">
+    <button class="opt" type="button" data-q="${i}" data-o="0">${q[0]}</button>
+    <button class="opt" type="button" data-q="${i}" data-o="1">${q[1]}</button></div>
+    <p class="qfb" id="qfb${i}"></p></div>`).join("");
+  quiz.addEventListener("click", (e) => {
+    const b = e.target.closest(".opt");
+    if (!b) return;
+    const i = +b.dataset.q, card = b.closest(".q");
+    if (card.dataset.done) return;
+    card.dataset.done = "1";
+    const right = +b.dataset.o === Q[i][2];
+    if (right) score++;
+    answered++;
+    card.querySelectorAll(".opt").forEach((o) => { if (+o.dataset.o === Q[i][2]) o.classList.add("right"); else if (o === b) o.classList.add("wrong"); });
+    document.getElementById("qfb" + i).textContent = (right ? "Right. " : "Not quite. ") + Q[i][3];
+    if (answered === Q.length) document.getElementById("qtotal").textContent = `You got ${score} of ${Q.length}.`;
+  });
+}
+</script>
+
+</main>
+<footer><div class="in"><span>Bias Lens is a capstone project by Ved, Shrewsbury High School, 2026.</span><a href="#">Back to top</a></div></footer>
+</body>
+</html>

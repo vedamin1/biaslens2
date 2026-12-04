@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bias Lens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Caveat:wght@500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M7 11h4" stroke="#2d62a8" stroke-width="2.8"/><path d="M11 11h4" stroke="#b8433a" stroke-width="2.8"/><path d="M16.5 16.5l6 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>Bias Lens</a>
+<ul class="nav"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="why.html">Why it matters</a></li><li><a href="how.html">How it works</a></li><li><a href="practice.html">Practice</a></li><li><a href="install.html">Get it</a></li></ul>
+</div></header>
+<main>
+<div class="col">
+  <p class="kicker">A Chrome extension for reading the news</p>
+  <h1>Bias Lens</h1>
+  <p class="lede">Hi, I'm Ved. I'm a student at Shrewsbury High School, and Bias Lens is the Chrome extension I designed for my capstone project. You open a news article about US politics, click one button, and it tells you which way the article leans, <span class="hl">and points to the exact words and choices that make it lean that way.</span></p>
+
+  <figure class="wide">
+    <img src="img/main.png" width="1400" height="954" alt="A test article about a border bill on the left with some phrases highlighted. On the right, the Bias Lens side panel says the article reads Lean Right with medium confidence and explains why.">
+    <figcaption>Bias Lens on a test article I wrote. The panel on the right is the extension, and the highlighted phrases on the left are what it flagged. The article, the outlet and the senators are all made up.</figcaption>
+  </figure>
+  <p class="note">the red marks are partisan words, yellow is loaded wording</p>
+
+  <p>The result is a lean on a five-step scale (Left, Lean Left, Center, Lean Right, Right), how confident it is, and a short explanation. Under that are tabs for the flagged wording, who got quoted, claims with no source, and an overall score.</p>
+  <p>The part I care about most is that it shows its reasons. A score by itself doesn't teach you anything. Seeing that a reporter wrote “illegal aliens” in their own voice, or that the only critic got one paraphrased sentence, does.</p>
+
+  <h2>Try it on three versions of one story</h2>
+  <p>These three versions report the same event with the same numbers. Only the wording, the order and who gets quoted change. Click through them.</p>
+  <p class="note">I wrote all 3 of these myself to show the idea</p>
+  <div class="box" aria-live="polite">
+    <div class="row" role="group" aria-label="Pick a version">
+      <button class="btn" type="button" data-v="0" aria-pressed="false">Left-leaning</button>
+      <button class="btn" type="button" data-v="1" aria-pressed="true">Neutral</button>
+      <button class="btn" type="button" data-v="2" aria-pressed="false">Right-leaning</button>
+    </div>
+    <h3 id="tv-h" style="font-size:23px;margin-top:22px"></h3>
+    <p id="tv-p"></p>
+    <div class="track"><span class="lens" id="tv-lens" style="left:50%"></span></div>
+    <div class="scale" id="tv-scale"><span>Left</span><span>Lean Left</span><span>Center</span><span>Lean Right</span><span>Right</span></div>
+    <ul id="tv-why" class="sans" style="font-size:16px;margin:18px 0 0"></ul>
+  </div>
+
+  <h2>What it looks at</h2>
+  <ul>
+    <li><b>Word choice.</b> Partisan terms and loaded words in the reporter's own voice, each with a more neutral way to say it.</li>
+    <li><b>Who gets a voice.</b> Everyone quoted or paraphrased, sorted by political side, plus how many sources are unnamed.</li>
+    <li><b>Framing.</b> The main angle of the story, like crime, cost or fairness.</li>
+    <li><b>Claims with no proof.</b> Statements with no source behind them, and context a fair story would include.</li>
+    <li><b>A plain word count.</b> A simple tally of phrases one party uses much more than the other, as a second opinion.</li>
+  </ul>
+  <div class="shots">
+    <figure><img src="img/wording.png" width="560" height="1204" alt="The Wording tab in Bias Lens listing flagged phrases with explanations." loading="lazy"><figcaption>The Wording tab</figcaption></figure>
+    <figure><img src="img/sources.png" width="560" height="1204" alt="The Sources tab in Bias Lens showing a bar of left, neutral and right voices." loading="lazy"><figcaption>The Sources tab</figcaption></figure>
+  </div>
+
+  <h2>Why I made it</h2>
+  <p>Most slanted news isn't fake. The facts are usually right, and the slant comes from the choices around them. I wanted something that makes those choices visible, so people can make up their own minds instead of just picking a side's outlet and trusting it. I wrote more about this on the <a href="why.html">Why it matters</a> page, with the research behind it.</p>
+
+  <p class="next">Next: <a href="why.html">Why it matters</a> · <a href="how.html">How it works</a> · <a href="practice.html">Practice spotting bias</a> · <a href="install.html">Get it</a></p>
+</div>
+
+<script>
+{
+  const V = [
+    { lean: "Lean Left", pos: 30, h: "Senate rushes through costly border crackdown",
+      p: "Senate Republicans forced through a <span class=\"hl\">sweeping</span> $9 billion border bill on Tuesday that advocates warn will <span class=\"hl\">tear apart families</span>. Sen. Ana Ruiz called the plan cruel. Backers said it would hire 2,000 agents.",
+      why: ["“Forced through” and “crackdown” make the bill sound harsh.", "The critic goes first. The backers get one short line at the end.", "“Tear apart families” comes from advocates nobody names."] },
+    { lean: "Center", pos: 50, h: "Senate passes $9 billion border bill",
+      p: "The Senate on Tuesday passed a $9 billion border security bill. Supporters said it would fund 2,000 new agents. Sen. Ana Ruiz opposed it, saying it would make it harder for asylum seekers to get a hearing.",
+      why: ["Plain verbs: “passed,” “said,” “opposed.”", "Both sides get a sentence and a reason.", "The numbers come before anyone's opinion of them."] },
+    { lean: "Lean Right", pos: 70, h: "Senate finally acts to secure the border",
+      p: "After weeks of delay from the <span class=\"hl\">radical left</span>, the Senate on Tuesday passed a $9 billion bill to stop the flow of <span class=\"hl\">illegal aliens</span>. The bill funds 2,000 agents. Democrats like Sen. Ana Ruiz <span class=\"hl\">complained</span>, but the votes were there.",
+      why: ["“Finally” and “secure” make the bill sound overdue and good.", "“Radical left” and “illegal aliens” are partisan terms in the reporter's voice.", "The critic “complained” instead of “said,” and gets no reason."] },
+  ];
+  const btns = [...document.querySelectorAll("[data-v]")];
+  const scale = [...document.querySelectorAll("#tv-scale span")];
+  const show = (i) => {
+    const v = V[i];
+    document.getElementById("tv-h").textContent = v.h;
+    document.getElementById("tv-p").innerHTML = v.p;
+    document.getElementById("tv-lens").style.left = v.pos + "%";
+    document.getElementById("tv-why").innerHTML = v.why.map((w) => `<li>${w}</li>`).join("");
+    scale.forEach((s) => s.classList.toggle("on", s.textContent === v.lean));
+    btns.forEach((b, j) => b.setAttribute("aria-pressed", j === i ? "true" : "false"));
+  };
+  btns.forEach((b, i) => b.addEventListener("click", () => show(i)));
+  show(1);
+}
+</script>
+
+</main>
+<footer><div class="in"><span>Bias Lens is a capstone project by Ved, Shrewsbury High School, 2026.</span><a href="#">Back to top</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why It Matters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Caveat:wght@500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M7 11h4" stroke="#2d62a8" stroke-width="2.8"/><path d="M11 11h4" stroke="#b8433a" stroke-width="2.8"/><path d="M16.5 16.5l6 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>Bias Lens</a>
+<ul class="nav"><li><a href="index.html">Home</a></li><li><a href="why.html" aria-current="page">Why it matters</a></li><li><a href="how.html">How it works</a></li><li><a href="practice.html">Practice</a></li><li><a href="install.html">Get it</a></li></ul>
+</div></header>
+<main>
+<style>
+.fig{position:relative;height:300px;margin:8px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13.5px var(--head);fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.fig .v{font-weight:700;fill:var(--ink)}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;max-width:440px;margin:14px 0 6px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--pen)}
+</style>
+<div class="col">
+  <p class="kicker">Why it matters</p>
+  <h1>Bias usually isn't a lie. That's why it's hard to see.</h1>
+  <p class="lede">When people hear “biased news,” they usually think of made-up stories. But most slanted articles get their facts right. They lean through choices: <span class="hl">which words to use, who to quote, what goes first and what gets left out.</span></p>
+  <p>You can read a whole article, agree that every fact in it is true, and still come away with one side's version of what happened. That's the kind of bias Bias Lens is built to catch. Here's the research that convinced me it matters.</p>
+
+  <h2>1. One word can change what people think</h2>
+  <p>The General Social Survey has been asking Americans the same question for decades: are we spending too much, too little, or about the right amount on helping people with low incomes? Half the people get asked about “assistance to the poor.” The other half get asked about “welfare.” It's the same programs either way.</p>
+  <div class="bars" role="img" aria-label="62 percent say too little is spent on assistance to the poor. 19 percent say too little is spent on welfare.">
+    <div class="bar"><span>“assistance to the poor”</span><span class="t"><i style="width:62%;background:var(--left)"></i></span><b>62%</b></div>
+    <div class="bar"><span>“welfare”</span><span class="t"><i style="width:19%;background:var(--right)"></i></span><b>19%</b></div>
+  </div>
+  <p class="small">Share who say the US spends too little. General Social Survey, reported by the AP-NORC Center.</p>
+  <p class="note">same question, ONE word different!!</p>
+  <p>News stories pick words like that all the time. That's why Bias Lens flags partisan terms when the reporter uses them (not when someone they quote does) and suggests a neutral one.</p>
+
+  <h2>2. Most Americans don't trust the news</h2>
+  <p>Gallup has asked people whether they trust the mass media to report the news fully, accurately and fairly since the 1970s. In 1972 it was 68%. In 2025 it hit a record low of 28%. It went up a little to 33% in 2026, but that still means about two out of three Americans don't trust it.</p>
+  <div class="fig" id="trust" role="img" aria-label="Trust in mass media: 68 percent in 1972, 44 percent in 2004, 40 percent in 2020, 31 percent in 2024, 28 percent in 2025 and 33 percent in 2026."></div>
+  <p class="small">Americans who trust the mass media, Gallup. Only some years are shown.</p>
+  <p>It's also split by party. In 2025, 51% of Democrats trusted the media and only 8% of Republicans did. When people stop trusting news in general, a lot of them just stick to sources that already agree with them. I think a better habit is to judge each article on its own, which is the whole idea behind Bias Lens.</p>
+
+  <h2>3. A lot of news comes through a feed now</h2>
+  <p>58% of US adults say social media is an important way they keep up with news. For people my age it's even more:</p>
+  <div class="bars" role="img" aria-label="76 percent of adults 18 to 29 and 28 percent of adults 65 and older get news on social media at least sometimes.">
+    <div class="bar"><span>Ages 18 to 29</span><span class="t"><i style="width:76%;background:var(--left)"></i></span><b>76%</b></div>
+    <div class="bar"><span>Ages 65 and up</span><span class="t"><i style="width:28%;background:var(--center)"></i></span><b>28%</b></div>
+  </div>
+  <p class="small">Get news on social media at least sometimes. Pew Research Center, August 2025.</p>
+  <p>Feeds mix reporting, opinion and clips without labeling which is which, and they tend to show you more of what you already react to. Without a habit of checking, it's easy to only ever see one side's framing.</p>
+
+  <h2>4. Students mostly aren't taught how</h2>
+  <div class="dots" id="dots" role="img" aria-label="82 out of 100 dots filled"></div>
+  <p class="small">82 out of every 100 middle schoolers in a Stanford study couldn't tell a labeled ad from a real news story.</p>
+  <p>Stanford researchers looked at almost 8,000 student answers from 12 states in 2015 and 2016. Most middle schoolers thought an article marked “sponsored content” was real news. In another task, nearly 70% of high schoolers picked a sponsored post as the more trustworthy source. The researchers said that “in every case and at every level, we were taken aback by students' lack of preparation.”</p>
+  <p class="note">82 out of 100!</p>
+  <p>The good news is that it's a skill, and skills get better with practice. That's why Bias Lens explains its reasons instead of just giving a number, and why I added a <a href="practice.html">practice page</a>.</p>
+
+  <h2>What changes when you can see it</h2>
+  <ul>
+    <li><b>Loaded words stop working on you.</b> Once you notice one, you can take the facts and leave the spin.</li>
+    <li><b>You argue better.</b> Knowing how the other side frames an issue helps you understand their actual argument.</li>
+    <li><b>You trust more carefully.</b> You judge the article in front of you, not just the name at the top.</li>
+    <li><b>You catch your own blind spots.</b> Slant you agree with is the hardest kind to notice.</li>
+  </ul>
+
+  <h3>Sources</h3>
+  <ol class="sources">
+    <li>Gallup, media trust survey, September 2026, and Gallup's 2025 survey as reported by Axios and Fortune, October 2, 2025.</li>
+    <li>General Social Survey wording experiment on “welfare” and “assistance to the poor,” reported by the AP-NORC Center for Public Affairs Research.</li>
+    <li>Pew Research Center, “Young Adults and the Future of News,” December 2025, and its October 2026 report on social media as a news source.</li>
+    <li>Stanford History Education Group, “Evaluating Information: The Cornerstone of Civic Online Reasoning,” 2016.</li>
+  </ol>
+
+  <p class="next">Next: <a href="how.html">How Bias Lens works</a></p>
+</div>
+
+<script>
+{
+  document.getElementById("dots").innerHTML = Array.from({ length: 100 }, (_, i) => `<i class="${i < 82 ? "on" : ""}"></i>`).join("");
+  const data = [[1972, 68], [2004, 44], [2020, 40], [2024, 31], [2025, 28], [2026, 33]];
+  const box = document.getElementById("trust");
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight;
+    if (!W || !H) return;
+    const m = { l: 40, r: 16, t: 24, b: 30 };
+    const x = (yr) => m.l + ((yr - 1972) / (2026 - 1972)) * (W - m.l - m.r);
+    const y = (v) => m.t + (1 - v / 80) * (H - m.t - m.b);
+    let s = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+    [0, 20, 40, 60, 80].forEach((t) => {
+      s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${t}%</text>`;
+    });
+    s += `<polyline fill="none" stroke="var(--pen)" stroke-width="3" points="${data.map(([a, b]) => `${x(a)},${y(b)}`).join(" ")}"/>`;
+    data.forEach(([a, b], i) => {
+      s += `<circle cx="${x(a)}" cy="${y(b)}" r="5" fill="var(--pen)" stroke="var(--bg)" stroke-width="2"/>`;
+      if (i === 3) return;
+      const dy = i === 4 ? 24 : -12;
+      const anchor = i === 0 ? "start" : i === 5 ? "end" : "middle";
+      s += `<text class="v" x="${x(a) + (i === 4 ? -4 : 0)}" y="${y(b) + dy}" text-anchor="${anchor}">${b}%</text>`;
+    });
+    [1972, 1990, 2010, 2026].forEach((t, i) => {
+      s += `<text x="${x(t)}" y="${H - 8}" text-anchor="${i === 0 ? "start" : i === 3 ? "end" : "middle"}">${t}</text>`;
+    });
+    box.innerHTML = s + "</svg>";
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(box);
+}
+</script>
+
+</main>
+<footer><div class="in"><span>Bias Lens is a capstone project by Ved, Shrewsbury High School, 2026.</span><a href="#">Back to top</a></div></footer>
+</body>
+</html>

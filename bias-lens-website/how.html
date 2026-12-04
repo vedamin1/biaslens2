@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How It Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Caveat:wght@500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M7 11h4" stroke="#2d62a8" stroke-width="2.8"/><path d="M11 11h4" stroke="#b8433a" stroke-width="2.8"/><path d="M16.5 16.5l6 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>Bias Lens</a>
+<ul class="nav"><li><a href="index.html">Home</a></li><li><a href="why.html">Why it matters</a></li><li><a href="how.html" aria-current="page">How it works</a></li><li><a href="practice.html">Practice</a></li><li><a href="install.html">Get it</a></li></ul>
+</div></header>
+<main>
+<style>
+.redact{background:var(--ink);color:var(--bg);padding:0 4px;font:600 14px var(--head)}
+blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--line);color:var(--ink2)}
+.float{max-width:300px;float:right;margin:0 0 12px 24px}
+@media(max-width:640px){.float{float:none;margin:16px 0}}
+.tally{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px 12px;align-items:center;font:600 15px var(--head);max-width:420px;margin:16px 0}
+.tally div{display:flex;gap:6px;flex-wrap:wrap}
+.tally i{width:18px;height:18px;border-radius:50%}
+</style>
+<div class="col">
+  <p class="kicker">How it works</p>
+  <h1>What happens when you click “Check this article”</h1>
+  <p class="lede">The main rule I set was that Bias Lens should judge the article in front of you, not the outlet's reputation. Every article goes through the same steps, no matter which side it's from.</p>
+
+  <ol>
+    <li><b>Read the story.</b> It pulls out just the article text, using the same reader that powers Firefox Reader View. Menus, ads, cookie pop-ups and “related story” links get dropped.</li>
+    <li><b>Hide the outlet.</b> The outlet's name is swapped for “[the outlet]” so a famous name can't sway the result. More on this below.</li>
+    <li><b>Collect signals.</b> It looks at the headline, the reporter's word choices, who's quoted and how much, what comes first, and what's missing. Quotes count less than the reporter's own words.</li>
+    <li><b>Weigh them.</b> It picks a lean on the five-step scale. Confidence goes up when several strong signals agree and down when the evidence is thin or mixed.</li>
+    <li><b>Compare ratings.</b> Only at the very end does it show how AllSides and Media Bias/Fact Check rate the outlet, so you can see if this article fits the pattern.</li>
+  </ol>
+
+  <h2>Blind mode</h2>
+  <p>In one research paper, researchers trained programs to detect bias using thousands of articles that AllSides had labeled. The programs ended up learning <span class="hl">which outlet wrote an article instead of how it was written.</span> On outlets they hadn't seen before, accuracy dropped from about 80% to 37%.</p>
+  <p class="note">this is the reason I added blind mode in version 3</p>
+  <p>So Bias Lens hides the outlet's name while it checks. Here's what that looks like:</p>
+  <blockquote>“Senate passes $9 billion border bill,” Example News reported Tuesday. Example News has confirmed the vote count.</blockquote>
+  <p class="small">becomes</p>
+  <blockquote>“Senate passes $9 billion border bill,” <span class="redact">[the outlet]</span> reported Tuesday. <span class="redact">[the outlet]</span> has confirmed the vote count.</blockquote>
+  <p>This means a neutral news story from a strongly partisan outlet can come out Center, and a slanted story from a “Center” outlet can come out Lean Left or Lean Right. I think that's the correct behavior. The outlet's ratings still show underneath for comparison.</p>
+  <p class="small">Source: Baly and others, “We Can Detect Your Bias,” 2020.</p>
+
+  <h2>Confidence</h2>
+  <p>Every result says how sure it is and why, in plain sentences.</p>
+  <ul>
+    <li><b>High:</b> several separate signals point the same way, like the headline, the word choice and the sources.</li>
+    <li><b>Medium:</b> fewer signals, but they agree. Short articles max out here.</li>
+    <li><b>Low:</b> the signals are thin or mixed, or the story isn't really about politics.</li>
+  </ul>
+
+  <h2>When it can't read a page</h2>
+  <figure class="float"><img src="img/cookie.png" width="560" height="600" alt="Bias Lens saying this page couldn't be read because it's mostly a cookie notice."><figcaption>What you see on a cookie wall</figcaption></figure>
+  <p>In testing, an earlier version read a cookie banner as if it were the article and gave it a score. Now, if a page is mostly a cookie notice, a paywall, or not an article at all, Bias Lens says it couldn't read the page instead of guessing.</p>
+  <p>You can close the pop-up and try again, or select the article text with your mouse and check only that.</p>
+  <div style="clear:both"></div>
+
+  <h2>Testing it</h2>
+  <p>Bias Lens comes with a test page that runs it on 30 articles AllSides already labeled: 10 Left, 10 Center and 10 Right. They come from the same research dataset, from outlets the researchers kept out of their own training, so it's a fair test.</p>
+  <div class="tally" role="img" aria-label="30 test articles: 10 Left, 10 Center, 10 Right">
+    <span>Left</span><div id="dl"></div><span>Center</span><div id="dc"></div><span>Right</span><div id="dr"></div>
+  </div>
+  <p>It scores how many it gets right and shows which way it misses, so if it always guessed too far left or too far right, you'd see it. After checking any article, you can also click “Is this right?” to save your own answer and add that article to the test set.</p>
+
+  <h2>What it can't do</h2>
+  <ul>
+    <li>It can be wrong. It shows its evidence so you can check it yourself.</li>
+    <li>It judges framing, not facts. A fair-sounding article can still be false.</li>
+    <li>It's built for US politics. Other topics get a low-confidence warning.</li>
+    <li>It reads one article at a time, so it can't see which stories an outlet chooses to skip.</li>
+  </ul>
+
+  <p class="next">Next: <a href="practice.html">Try spotting bias yourself</a></p>
+</div>
+<script>
+{
+  const fill = (id, c) => { document.getElementById(id).innerHTML = Array.from({ length: 10 }, () => `<i style="background:${c}"></i>`).join(""); };
+  fill("dl", "var(--left)"); fill("dc", "var(--center)"); fill("dr", "var(--right)");
+}
+</script>
+
+</main>
+<footer><div class="in"><span>Bias Lens is a capstone project by Ved, Shrewsbury High School, 2026.</span><a href="#">Back to top</a></div></footer>
+</body>
+</html>

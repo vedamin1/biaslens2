@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Bias Lens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Caveat:wght@500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M7 11h4" stroke="#2d62a8" stroke-width="2.8"/><path d="M11 11h4" stroke="#b8433a" stroke-width="2.8"/><path d="M16.5 16.5l6 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>Bias Lens</a>
+<ul class="nav"><li><a href="index.html">Home</a></li><li><a href="why.html">Why it matters</a></li><li><a href="how.html">How it works</a></li><li><a href="practice.html">Practice</a></li><li><a href="install.html" aria-current="page">Get it</a></li></ul>
+</div></header>
+<main>
+<style>
+details{border-top:1px solid var(--line);padding:2px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:50px;display:flex;align-items:center;font:700 17.5px var(--head)}
+details p{color:var(--ink2)}
+.log{list-style:none;padding:0;border-left:3px solid var(--ink)}
+.log li{padding:0 0 14px 18px;margin:0}
+.log b{font-family:var(--head)}
+</style>
+<div class="col">
+  <p class="kicker">Get it</p>
+  <h1>Setting it up</h1>
+  <p class="lede">Bias Lens isn't on the Chrome Web Store, so it installs from a folder. Ask me for a copy. I set everything up, so all you do is add it to Chrome:</p>
+  <ol>
+    <li>Open Chrome and go to <code>chrome://extensions</code>.</li>
+    <li>Turn on <b>Developer mode</b> (top right corner).</li>
+    <li>Click <b>Load unpacked</b> and pick the bias-lens folder.</li>
+    <li>Click the puzzle piece in Chrome's toolbar and pin Bias Lens so it's easy to find.</li>
+    <li>Open a political news article and click <b>Check this article</b>. It takes about 15 to 30 seconds.</li>
+  </ol>
+  <p class="note">developer mode sounds scary but it's just a switch</p>
+
+  <h2>Common questions</h2>
+  <details open><summary>Do I need to set anything up?</summary><p>No. The copy I give you is ready to go. Add it to Chrome with the steps above and start checking articles.</p></details>
+  <details><summary>Does it collect my data?</summary><p>No. Your saved results stay in your browser. Article text is only sent out when you click “Check this article,” and only to the service that runs the check. Bias Lens doesn't have a server of its own.</p></details>
+  <details><summary>Will it tell me if an article is true?</summary><p>No. It judges framing, not facts. It does point out claims that have no source behind them, so you know what to double-check.</p></details>
+  <details><summary>Why did an article from a partisan outlet come out Center?</summary><p>Because it's judging that article, not the outlet. Plenty of straight news from left or right outlets reads balanced. The outlet's ratings still show underneath so you can compare.</p></details>
+  <details><summary>What if it says it couldn't read the page?</summary><p>Close any cookie or sign-up pop-up and try again. If there's a paywall, sign in first. Or select the article text with your mouse and use “Check selected text only.”</p></details>
+  <details><summary>How do I know it's accurate?</summary><p>Open the test page from the flask icon at the top of the panel. It runs Bias Lens on 30 articles with known answers and shows how many it gets right.</p></details>
+
+  <h2>How it got here</h2>
+  <ul class="log">
+    <li><b>Version 1.</b> A small popup that gave a bias score for the page.</li>
+    <li><b>Version 2.</b> Moved into a side panel, added highlights on the page, AllSides ratings, and the five-step Left to Right scale.</li>
+    <li><b>Testing.</b> I ran it on stories from CNN, Fox News, BBC, AP, The Hill, Mother Jones, the Guardian and others, and wrote down every result. Some were wrong in ways I didn't expect: cookie banners got scored like articles, some reports came back half empty, and confidence was leaning on the outlet's reputation.</li>
+    <li><b>Version 3.</b> Blind mode, confidence based on evidence, labels for each type of bias, framing, a word count check, a second rating source, and the built-in test set.</li>
+  </ul>
+  <p class="note">all of these got fixed in v3</p>
+
+  <h3>Credits</h3>
+  <ul class="sources">
+    <li>Outlet ratings: AllSides Media Bias Chart, and Media Bias/Fact Check ratings collected by Burdisso and others (2024)</li>
+    <li>Test articles: Baly and others, “We Can Detect Your Bias,” 2020</li>
+    <li>Types of bias: AllSides, “How to Spot 16 Types of Media Bias”</li>
+    <li>Framing categories: the Policy Frames Codebook by Boydstun and others</li>
+    <li>Partisan phrases: research by Gentzkow, Shapiro and Taddy</li>
+    <li>Article reading: Mozilla Readability</li>
+  </ul>
+</div>
+
+</main>
+<footer><div class="in"><span>Bias Lens is a capstone project by Ved, Shrewsbury High School, 2026.</span><a href="#">Back to top</a></div></footer>
+</body>
+</html>
